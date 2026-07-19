@@ -1,0 +1,38 @@
+@host = http://127.0.0.1:5000
+
+### Root / info
+GET {{host}}/
+
+### Health check
+GET {{host}}/health
+
+### List all tasks
+GET {{host}}/api/tasks
+
+### List only completed tasks
+GET {{host}}/api/tasks?completed=true
+
+### Get a single task
+GET {{host}}/api/tasks/1
+
+### Create a task
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Write documentation",
+  "description": "Document the REST API endpoints"
+}
+
+### Update a task
+PUT {{host}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Explore the REST API",
+  "description": "Try the endpoints via Swagger UI at /swagger",
+  "isCompleted": true
+}
+
+### Delete a task
+DELETE {{host}}/api/tasks/2

@@ -1,0 +1,28 @@
+# Example systemd unit for deploying RestApi on a Linux host without Docker.
+#
+# Install:
+#   sudo cp restapi.service /etc/systemd/system/restapi.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now restapi
+#   sudo systemctl status restapi
+#
+# Assumes the app has already been published to /opt/restapi:
+#   dotnet publish -c Release -o /opt/restapi
+
+[Unit]
+Description=Task REST API (.NET)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/restapi
+ExecStart=/usr/bin/dotnet /opt/restapi/RestApi.dll
+Restart=on-failure
+RestartSec=5
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://0.0.0.0:5000
+KillSignal=SIGINT
+SyslogIdentifier=restapi
+
+[Install]
+WantedBy=multi-user.target

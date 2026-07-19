@@ -1,0 +1,28 @@
+# Example systemd unit for deploying WebSocketServer on a Linux host without Docker.
+#
+# Install:
+#   sudo cp websocketserver.service /etc/systemd/system/websocketserver.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now websocketserver
+#   sudo systemctl status websocketserver
+#
+# Assumes the app has already been published to /opt/websocketserver:
+#   dotnet publish -c Release -o /opt/websocketserver
+
+[Unit]
+Description=WebSocket Chat Server (.NET)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/websocketserver
+ExecStart=/usr/bin/dotnet /opt/websocketserver/WebSocketServer.dll
+Restart=on-failure
+RestartSec=5
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://0.0.0.0:5100
+KillSignal=SIGINT
+SyslogIdentifier=websocketserver
+
+[Install]
+WantedBy=multi-user.target
